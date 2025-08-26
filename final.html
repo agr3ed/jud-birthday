@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday My Love 💗</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      text-align: center;
+      padding: 50px;
+      color: #333;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden; /* allow vertical scroll */
+    }
+    #countdown {
+      font-size: 2em;
+      margin-top: 20px;
+    }
+    #letter {
+      display: none;
+      font-size: 1.1em;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      max-width: 800px;
+      text-align: left;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    .heart {
+      position: fixed;
+      bottom: 0;
+      color: red;
+      font-size: 24px;
+      animation: floatUp 5s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-800px) scale(1.5); opacity: 0; }
+    }
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      top: 50%;
+      left: 50%;
+      opacity: 0.8;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Happy Birthday My Love 💗</h1>
+  <div id="countdown"></div>
+  <div id="letter">
+happy birthday, my love 💌
+
+i don’t even know where to begin, because every time i try to put into words how much you mean to me, i feel like i fall short. but i’ll try, because you deserve every word, every effort, every ounce of love i can give you.
+
+today is your birthday, and while that alone makes it one of the most special days to me, the truth is, every day with you feels like something i should celebrate. because you’re not just the girl i love, you’re the girl who has been there for me through every storm, every broken piece of myself, every silence i couldn’t explain. you’ve held me in ways no one else ever could, and sometimes i wonder what i did to deserve someone like you.
+
+there are nights when i lie awake just thinking about you, thinking about how, without you, i don’t know where i would be. i think about the moments when you’ve stayed by my side even when i gave you every reason to walk away. and that’s what breaks me a little inside, because i know how rare it is to find a love like this, and it scares me to death to imagine ever losing it. losing you.
+
+i’m not perfect. i’ve made mistakes, i’ve had my flaws, and i know there are days when i don’t show you enough of what you truly deserve. but please, my love, please know that no matter how clumsy my words are, no matter how quiet i sometimes become, my heart has always belonged to you. and it always will.
+
+if i could give you the world, i would. if i could take away every pain, every tear, every fear you’ve ever felt, i would do it in a heartbeat. i wish i could give you every star in the sky, every flower in bloom, every reason to smile and never doubt how loved you are. but all i really have to give is myself, my love, my loyalty, my heart that beats a little faster every time i think of you.
+
+and maybe that’s what makes today so bittersweet for me. because i look at you, and i see someone who deserves every happiness in the world. and i know i can’t promise to shield you from everything, i know i can’t stop the bad days from coming. but what i can promise, what i swear with everything i am, is that you will never face any of it alone. not as long as i’m here.
+
+so happy birthday, baby. happy birthday to the one who makes my world feel less heavy, the one who makes me believe in love even when i lose faith in everything else. happy birthday to the girl who has my whole heart, even the broken pieces, and who somehow still loves me anyway.
+
+you are my greatest blessing, my safe place, my forever. i love you more than words, more than time, more than anything. and i hope, more than anything else, that when you read this, you feel even a fraction of how deeply, endlessly, and painfully i love you.
+
+always yours. always. ❤️
+  </div>
+
+  <script>
+    // 🎂 Target = Aug 29, 2025, 00:00 in Kuwait (GMT+3)
+    const birthday = new Date("2025-08-29T00:00:00+03:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = birthday - now;
+
+      if (distance > 0) {
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").textContent =
+          `${days}d ${hours}h ${minutes}m ${seconds}s left until your birthday 💗`;
+      } else {
+        document.getElementById("countdown").style.display = "none";
+        document.getElementById("letter").style.display = "block";
+        launchHearts();
+        launchConfetti();
+        clearInterval(timer);
+      }
+    }
+
+    function launchHearts() {
+      for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+        heart.innerHTML = "❤️";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }
+    }
+
+    function launchConfetti() {
+      for (let i = 0; i < 100; i++) {
+        let confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.backgroundColor =
+          ["#ff66cc", "#ffccff", "#cc66ff", "#ff99cc"][Math.floor(Math.random()*4)];
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.top = "-10px";
+        document.body.appendChild(confetti);
+
+        let endY = window.innerHeight + 50;
+        let endX = (Math.random() - 0.5) * 400;
+
+        confetti.animate([
+          { transform: "translate(0,0)", opacity: 1 },
+          { transform: `translate(${endX}px, ${endY}px)`, opacity: 0 }
+        ], {
+          duration: 2000 + Math.random() * 2000,
+          easing: "ease-out"
+        });
+
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+
+    const timer = setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
